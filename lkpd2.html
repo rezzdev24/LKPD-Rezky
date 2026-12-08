@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // function gaji(){
+        // let nama = prompt ("masukan nama") //input//
+        // let gajipokok = Number (prompt ("masukan gaji pokok")) //input//
+        // let tunjangan = gajipokok * 0.2//proses//
+        // let pajak = gajipokok * 0.15
+        // let gajibersih = (gajipokok - pajak) + tunjangan
+
+        // alert ( "=============gaji karyawan===========" + "\n" +
+        // "nama karyawan " + nama + "\n" +
+        // "gaji pokok karyawan " + gajipokok + "\n" +
+        // "tunjangan karyawan " + tunjangan + "\n" +
+        // "gaji bersih karyawan " + gajibersih + "\n"
+        // )
+        // }try{
+        //     gaji()
+        // }catch(err){
+        //     alert("ada yang salah! \n" + err.name +  "  " + err.mesege)
+        // }finally{
+        //     alert("terimakasih sudah mencoba")
+        // }
+
+
+        //lkkpd
+        // function waktu(){
+        // let jam = Number (prompt ("masukan jam"))
+        // let menit = Number (prompt("masukan menit"))
+        // let detik = Number (prompt("masukan detik")) 
+        // let totaldetik = (jam * 3600) + (menit * 60) + detik
+        // alert (totaldetik)
+
+        // }try{
+        //     waktu();
+        // }catch(err){
+        //     alert("ada yang salah ! \n" +  err.name + " " + err.mesege)
+        // }finally{
+        //     alert("terimakasih sudah mencoba")
+        // }
+
+
+        // lkpd 2 no 3
+        function detik(){
+        let jumlahdetik = Number (prompt("Masukan total detik"))
+        let jam = Math.floor (jumlahdetik / 3600 ) //1,...// 
+        let sisaddetikjam = jumlahdetik % 3600 //1800//
+        let menit = Math.floor (sisaddetikjam / 60)
+        let sisadetikmenit = sisaddetikjam % 60 //40
+        alert ("===========hitung konversi waktu=====" + "\n" +
+        " jam :" + jam + "\n" +
+        "menit : " + menit + "\n" +
+        "detik : " + sisadetikmenit + "\n" 
+        )
+        }try{
+             alert("Jumlah detik nya adalah :" 
+            + detik());
+        }catch(err) {
+        alert("Ada yang salah! \n" + err.name +
+            " " + err.mesege
+        )
+        }
+        
+    //     function bulan(){
+    //     let nama = prompt("Masukkan nama pelanggan:");
+
+    //     let kodefilm = Number(prompt(
+    //         "Pilih kode film:\n" +
+    //         "1. Petualangan Galaksi\n" +
+    //         "2. Misteri Malam\n" +
+    //         "3. Pahlawan Nusantara\n" +
+    //         "4. Dunia Fantasi"
+    //     ));
+
+    //     let namafilm = "";
+    //     let hargafilm = 0;
+    //     switch (kodefilm) {
+    //         case 1:
+    //             namafilm = "Petualangan Galaksi";
+    //             hargafilm = 35000;
+    //             break;
+
+    //         case 2:
+    //             namafilm = "Misteri Malam";
+    //             hargafilm = 40000;
+    //             break;
+
+    //         case 3:
+    //             namafilm = "Pahlawan Nusantara";
+    //             hargafilm = 30000;
+    //             break;
+
+    //         case 4:
+    //             namafilm = "Dunia Fantasi";
+    //             hargafilm = 45000;
+    //             break;
+
+    //         default:
+    //             alert("Kode film tidak valid!");
+    //     }
+    //     let kodestudio = Number(prompt(
+    //         "Pilih studio:\n" +
+    //         "1. Reguler (+Rp0)\n" +
+    //         "2. Premium (+Rp20.000)\n" +
+    //         "3. VIP (+Rp35.000)"
+    //     ));
+
+    //     let studio = "";
+    //     let biayatambahan = 0;
+    //     switch (kodestudio) {
+    //         case 1:
+    //             studio = "Reguler";
+    //             biayatambahan = 0;
+    //             break;
+
+    //         case 2:
+    //             studio = "Premium";
+    //             biayatambahan = 20000;
+    //             break;
+
+    //         case 3:
+    //             studio = "VIP";
+    //             biayatambahan = 35000;
+    //             break;
+
+    //         default:
+    //             alert("Kode studio tidak valid!");
+    //     }
+    //     let jumlahtiket = Number(prompt("Masukkan jumlah tiket:"));
+    //     let member = prompt(
+    //         "Masukkan status member:\n" +
+    //         "1. Gold\n" +
+    //         "2. Silver\n" +
+    //         "3. Non-member"
+    //     );
+    //     let metodepembayaran = prompt(
+    //         "Pilih metode pembayaran:\n" +
+    //         "1. E-wallet\n" +
+    //         "2. Transfer\n" +
+    //         "3. Kredit"
+    //     );
+
+    //     let admin = 0;
+    //     switch (metodepembayaran) {
+    //         case "1":
+    //             metodepembayaran = "E-wallet";
+    //             admin = 1000;
+    //             break;
+
+    //         case "2":
+    //             metodepembayaran = "Transfer";
+    //             admin = 2500;
+    //             break;
+
+    //         case "3":
+    //             metodepembayaran = "Kredit";
+    //             admin = 5000;
+    //             break;
+
+    //         default:
+    //             metodepembayaran = "Tunai";
+    //             admin = 0;
+    //     }
+    //     let hargatiket = hargafilm + biayatambahan;
+    //     let totalhargaawal = jumlahtiket * hargatiket;
+    //     let diskonGold = 0;
+    //     let diskonJumlah = 0;
+
+    //     if (member.toLowerCase() === "gold" && jumlahtiket > 5) {
+    //         diskonGold = totalhargaawal * 0.10;
+    //         diskonJumlah = totalhargaawal * 0.10;
+    //     } else if (member.toLowerCase() === "gold") {
+    //         diskonGold = totalhargaawal * 0.10;
+    //     }
+
+    //     let totaldiskon = diskonGold + diskonJumlah;
+
+    //     let totalsetelahdiskon = totalhargaawal - totaldiskon;
+
+    //     let totalbayar = totalsetelahdiskon + admin;
+
+    //     function rupiah(angka) {
+    //         return "Rp" + angka.toLocaleString("id-ID");
+    //     }
+
+    //     alert(
+    //         "===== STRUK PEMESANAN TIKET CINEMAX =====\n\n" +
+
+    //         "Nama pelanggan    : " + nama + "\n" +
+    //         "Film              : " + namafilm + "\n" +
+    //         "Studio            : " + studio + "\n" +
+    //         "Jumlah tiket      : " + jumlahtiket + " tiket\n" +
+    //         "Status member     : " + member + "\n" +
+    //         "Metode pembayaran : " + metodepembayaran + "\n\n" +
+
+    //         "Total harga awal  : " + rupiah(totalhargaawal) + "\n" +
+    //         "Diskon member     : - " + rupiah(diskonGold) + "\n" +
+    //         "Diskon jumlah     : - " + rupiah(diskonJumlah) + "\n" +
+    //         "Biaya admin       : + " + rupiah(admin) + "\n\n" +
+
+    //         "TOTAL BAYAR       : " + rupiah(totalbayar) + "\n\n" +
+
+    //         "Terima kasih telah memesan tiket di CineMax!"
+    //     );
+    // }try{
+    //     bulan()
+    // }catch(err) {
+    //     alert("adda yang salah tauuuuu !! \n" + err.name +" "+ err.mesege)
+    // }finally{
+    //     alert("terimakasih sudah mencoba")
+    // }
+    </script>
+</body>
+</html>

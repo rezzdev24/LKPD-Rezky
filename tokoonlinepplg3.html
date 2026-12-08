@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+       // toko online//
+       function member(){
+         let member = prompt ("masukan jenis member")
+         let totalbelanja = Number (prompt("masukan total belanja"))
+         let diskon = 0
+         let metodepembayaran = prompt('masukan metode pembayaran: ')
+         let admin = 0
+        //if else member//
+         if (member === "GOLD"){
+             if(totalbelanja >= 300000){
+                 diskon = 0.2;
+             } else if (totalbelanja < 300000) {
+                 diskon = 0.15;
+             }
+         } else if (member === "silver") {
+             diskon = 0.1;
+         } else if (member === "reguler") {
+             diskon = 0.05;
+         } else {
+             diskon = 0.05;
+         }
+         let menghitungdiskon = totalbelanja - (totalbelanja * diskon);
+
+        //metode pembayaran 
+        switch(metodepembayaran) {
+            case "E - wallet" :
+                admin = 1000
+                break;
+            case "Transfer" :
+                admin = 2500
+                break;
+            case "Kredit" :
+                admin = 5000
+                break;
+            default: 
+                admin = 0
+        }
+        let totalstrukdiskon = menghitungdiskon + admin
+        alert("=====struk belanja rezky=====" + "\n" +
+            "total belanja awal : " + totalbelanja + "\n" +
+            "biaya admin adalah : " + admin + "\n" +
+            "total pembayaran akhir: " + totalstrukdiskon  + "\n"
+        )
+    }try{
+         alert("Total Struk Belanjanya adalah :" 
+            + member());
+    }catch(err) {
+        alert("Ada yang salah! \n" + err.name +
+            " " + err.mesege
+        )
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function pesanTiket() {
+            try {
+                const nama = prompt("Masukkan nama");
+                const kodeFilm = Number(prompt("Masukkan kode film (1-4)"));
+                const kodeStudio = Number(prompt("Masukkan kode studio (1-3)"));
+                const jumlahTiket = Number(prompt("Masukkan jumlah tiket"));
+                const member = prompt("Masukkan jenis member (Gold atau lainnya)");
+                const metodePembayaran = prompt("Masukkan metode pembayaran (E-wallet, Transfer, atau Kredit)");
+
+                if (!nama || !metodePembayaran || !member) {
+                    throw new Error("Data pemesanan tidak boleh kosong.");
+                }
+                if (!Number.isInteger(jumlahTiket) || jumlahTiket < 1) {
+                    throw new Error("Jumlah tiket harus berupa bilangan bulat minimal 1.");
+                }
+
+                let namaFilm;
+                let hargaFilm;
+                switch (kodeFilm) {
+                    case 1:
+                        namaFilm = "Petualangan Galaksi";
+                        hargaFilm = 35000;
+                        break;
+                    case 2:
+                        namaFilm = "Misteri Malam";
+                        hargaFilm = 40000;
+                        break;
+                    case 3:
+                        namaFilm = "Pahlawan Nusantara";
+                        hargaFilm = 30000;
+                        break;
+                    case 4:
+                        namaFilm = "Dunia Fantasi";
+                        hargaFilm = 45000;
+                        break;
+                    default:
+                        throw new Error("Kode film tidak valid.");
+                }
+
+                let studio;
+                let biayaTambahan = 0;
+                switch (kodeStudio) {
+                    case 1:
+                        studio = "Reguler";
+                        break;
+                    case 2:
+                        studio = "Premium";
+                        break;
+                    case 3:
+                        studio = "VIP";
+                        break;
+                    default:
+                        throw new Error("Kode studio tidak valid.");
+                }
+
+                let admin;
+                switch (metodePembayaran.trim().toLowerCase()) {
+                    case "e-wallet":
+                    case "e - wallet":
+                        admin = 1000;
+                        break;
+                    case "transfer":
+                        admin = 2500;
+                        break;
+                    case "kredit":
+                        admin = 5000;
+                        break;
+                    default:
+                        throw new Error("Metode pembayaran tidak valid.");
+                }
+
+                const totalHargaTiket = jumlahTiket * hargaFilm;
+                const diskonMember = member.trim().toLowerCase() === "gold" && jumlahTiket > 5
+                    ? totalHargaTiket * 0.1
+                    : 0;
+                let totalSetelahDiskon = totalHargaTiket - diskonMember;
+                const diskonTambahan = totalSetelahDiskon > 300000 ? 25000 : 0;
+                totalSetelahDiskon -= diskonTambahan;
+                const biayaLayanan = jumlahTiket * 3000;
+                const totalAkhir = totalSetelahDiskon + biayaTambahan + biayaLayanan + admin;
+
+                alert(
+                    "===== Struk Tiket Bioskop =====\n" +
+                    "Nama: " + nama + "\n" +
+                    "Film: " + namaFilm + "\n" +
+                    "Studio: " + studio + "\n" +
+                    "Jumlah tiket: " + jumlahTiket + "\n" +
+                    "Total harga tiket: Rp" + totalHargaTiket + "\n" +
+                    "Diskon: Rp" + (diskonMember + diskonTambahan) + "\n" +
+                    "Biaya admin: Rp" + admin + "\n" +
+                    "Biaya layanan: Rp" + biayaLayanan + "\n" +
+                    "Total pembayaran: Rp" + totalAkhir
+                );
+            } catch (error) {
+                alert("Pemesanan gagal: " + error.message);
+            }
+        }
+
+        pesanTiket();
+    </script>
+</body>
+</html>

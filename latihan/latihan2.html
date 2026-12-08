@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<script>
+    function harga() {
+        let hargaRoti = Number(prompt("Masukkan Harga roti"))
+        let hargaTisu = Number(prompt("Masukkan Harga tisu"))
+        let hargaBuah = Number(prompt("Masukkan Harga buah"))
+        let total = hargaRoti + hargaTisu + hargaBuah
+        let diskon = total >= 100000 ? total * 0.1 : 0
+
+        alert(
+            "Harga total adalah: Rp" + total.toLocaleString("id-ID") +
+            "\nDiskon adalah: Rp" + diskon.toLocaleString("id-ID") +
+            "\nTotal setelah diskon: Rp" + (total - diskon).toLocaleString("id-ID")
+        )
+    }
+    
+    try{
+        alert("Harga Setelah Diskon Adalah :" 
+            + harga());
+    }catch(err) {
+        alert("Ada yang salah! \n" + err.name +
+            " " + err.mesege
+        )
+
+    }
+    </script>
+</body>
+</html>

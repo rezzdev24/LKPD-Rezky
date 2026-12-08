@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function makan(){
+
+        let pilihan = 2
+        switch (pilihan) {
+            case 1 :
+                console.log("Nasi Goreng - RP12.000")
+                break
+            case 2 :
+                console.log("Mie Ayam - RP10.000")
+                break
+            case 3 :
+                console.log("Es Teh - RP3.000")
+                break
+           default:
+                console.log("Menu tidak tersedia")             
+        }
+    }try{
+         alert("Makanan nya Adalah :" 
+            + makan());
+    }catch(err) {
+        alert("Ada yang salah! \n" + err.name +
+            " " + err.mesege
+        )
+    }
+    </script>
+</body>
+</html>

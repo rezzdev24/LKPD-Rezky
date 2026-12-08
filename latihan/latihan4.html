@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function air() {
+            let tinggiAir = Number(prompt("Masukkan tinggi air"))
+            let status = ""
+
+            if (tinggiAir <= 500.0) {
+                status = "AMAN"
+                console.log("Status adalah = " + status)
+            } if (tinggiAir >= 500.1 && tinggiAir <=600.0) {
+                status = "WASPADA"
+                console.log ("Status adalah = " + status)
+            } if (tinggiAir >=600.1 && tinggiAir <= 650.0) {
+                status = "SIAGA 2"
+                console.log("Status adalah = " + status)
+            } if (tinggiAir > 650){
+                status = "SIAGA 1"
+                console.log ("Status adalah = " + status)
+            }
+        } 
+        try{
+             alert("Status adalah :" 
+            + air());
+    }catch(err) {
+        alert("Ada yang salah! \n" + err.name +
+            " " + err.mesege
+        )
+        }
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<script>
+function gaji(){  
+    let jam =  Number(prompt("Berapa Jam Lemburnya"))
+    let gaji = 0
+    if(jam < 6){
+        gaji = 100000
+        console.log("Gaji Lembu :" + gaji)
+    }else if (jam === 6){
+        gaji = 200000
+        console.log("Gaji Lembur :" + gaji)
+    }else if(jam > 6){
+        gaji = 300000
+        console.log("Gaji Lembur :" + gaji)
+    }else{
+        caches.log("Tidak dapat gaji lembur")
+    }
+}
+try{
+     alert(" Gaji lemubr adalah:" 
+            + gaji());
+    }catch(err) {
+        alert("Ada yang salah! \n" + err.name +
+            " " + err.mesege
+        )
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+//no 1
+// let juara = "";
+// let nilai_tertinggi = 0;
+
+// for (let i = 1; i <= 15; i++) {
+
+//     let nama = prompt("Masukkan nama siswa ke-" + i);
+
+//     let mtk = Number(prompt("Masukkan nilai MTK"));
+//     let indo = Number(prompt("Masukkan nilai INDO"));
+//     let ingg = Number(prompt("Masukkan nilai INGG"));
+//     let dpk = Number(prompt("Masukkan nilai DPK"));
+//     let agama = Number(prompt("Masukkan nilai Agama"));
+
+//     let kehadiran = Number(prompt("Masukkan persentase kehadiran"));
+
+//     let total = mtk + indo + ingg + dpk + agama;
+
+//     if (total >= 475 && kehadiran == 100) {
+
+//         if (total > nilai_tertinggi) {
+//             nilai_tertinggi = total;
+//             juara = nama;
+//         }
+
+//     }
+// }
+
+// if (juara != "") {
+//     alert("Juara Kelas: " + juara +
+//           "\nTotal Nilai: " + nilai_tertinggi);
+// } else {
+//     alert("Tidak ada siswa yang memenuhi syarat");
+// }
+//no 2
+
+function tiket () {
+    let vip = Number(prompt("Masukan jumlah tiket VIP"));
+    let eksekutif = Number(prompt("Masukan jumlah tiket Eksekutif"));
+    let ekonomi = Number(prompt("Masukan jumlah tiket Ekonomi"));
+
+    let keuntunganvip;
+    if (vip >= 35) {
+        keuntunganvip = 0.25;
+    } else if (vip >= 20) {
+        keuntunganvip = 0.15;
+    } else {
+        keuntunganvip = 0.05; 
+    }
+
+    let keuntunganeksekutif;
+    if (eksekutif >= 40) {
+        keuntunganeksekutif = 0.20;
+    } else if (eksekutif >= 20) {
+        keuntunganeksekutif = 0.10;
+    } else {
+        keuntunganeksekutif = 0.02;
+    }
+
+    let keuntunganekonomi = 0.07;
+
+    let hasilvip = keuntunganvip * vip;
+    let hasileksekutif = keuntunganeksekutif * eksekutif;
+    let hasilekonomi = keuntunganekonomi * ekonomi;
+
+    let totaltiket = vip + eksekutif + ekonomi;
+    let totalkeuntungan = hasilvip + hasileksekutif + hasilekonomi;
+
+    alert(
+        "=== HASIL PENJUALAN TIKET ===" +
+        "\nTiket VIP: " + vip +
+        "\nKeuntungan VIP: " + hasilvip +
+        "\n\nTiket Eksekutif: " + eksekutif +
+        "\nKeuntungan Eksekutif: " + hasileksekutif +
+        "\n\nTiket Ekonomi: " + ekonomi +
+        "\nKeuntungan Ekonomi: " + hasilekonomi +
+        "\n\nTotal Tiket Terjual: " + totaltiket +
+        "\nTotal Keuntungan: " + totalkeuntungan
+    );
+}try{
+     alert("Harga Setelah Diskon Adalah :" 
+            + tiket());
+    }catch(err) {
+        alert("Ada yang salah! \n" + err.name +
+            " " + err.mesege
+        )
+}
+
+
+    </script>
+</body>
+</html>

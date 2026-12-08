@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<script>
+
+function tugasRezky() {
+
+    try {
+
+        let kodehari = Number(prompt("Masukan kode hari"));
+        let penggunalogin = prompt("Masukan Role Anda");
+        let kodejurusan = prompt("Masukan nama jurusan");
+        let tarifparkir = prompt("Masukan Jenis Kendaraan");
+        let kodeharibulan = Number(prompt("Masukan Kode Bulan"));
+
+        switch (kodehari) {
+            case 1:
+                kodehari = "Senin";
+                break;
+            case 2:
+                kodehari = "Selasa";
+                break;
+            case 3:
+                kodehari = "Rabu";
+                break;
+            case 4:
+                kodehari = "Kamis";
+                break;
+            case 5:
+                kodehari = "Jum'at";
+                break;
+            case 6:
+                kodehari = "Sabtu";
+                break;
+            case 7:
+                kodehari = "Minggu";
+                break;
+            default:
+                throw new Error("Kode hari tidak valid!");
+        }
+
+        let rolelogin;
+
+        switch (penggunalogin) {
+            case "Admin":
+                rolelogin = "Admin";
+                break;
+            case "Guru":
+                rolelogin = "Guru";
+                break;
+            case "Siswa":
+                rolelogin = "Siswa";
+                break;
+            default:
+                throw new Error("Role tidak dikenali!");
+        }
+
+        let namajurusan;
+
+        switch (kodejurusan) {
+            case "PPLG":
+                namajurusan = "Pengembangan Perangkat Lunak dan Gim";
+                break;
+            case "TJKT":
+                namajurusan = "Teknik Jaringan Komputer dan Telekomunikasi";
+                break;
+            case "DKV":
+                namajurusan = "Desain Komunikasi Visual";
+                break;
+            default:
+                throw new Error("Kode jurusan salah!");
+        }
+
+        let status;
+
+        switch (tarifparkir) {
+            case "Sepeda":
+                status = 1000;
+                break;
+            case "Motor":
+                status = 2000;
+                break;
+            case "Mobil":
+                status = 5000;
+                break;
+            default:
+                throw new Error("Jenis kendaraan tidak valid!");
+        }
+
+        let hari;
+
+        switch (kodeharibulan) {
+            case 1:
+            case 3:
+            case 5:
+            case 7:
+            case 8:
+            case 10:
+            case 12:
+                hari = "31 hari";
+                break;
+
+            case 4:
+            case 6:
+            case 9:
+            case 11:
+                hari = "30 hari";
+                break;
+
+            case 2:
+                hari = "28 hari";
+                break;
+
+            default:
+                throw new Error("Kode bulan tidak valid!");
+        }
+
+        alert(
+            "======= Tugas Rezky =======" + "\n" +
+            "Nama Hari : " + kodehari + "\n" +
+            "Role Login : " + rolelogin + "\n" +
+            "Nama Jurusan : " + namajurusan + "\n" +
+            "Tarif Parkir : Rp" + status + "\n" +
+            "Jumlah Hari Dalam Bulan : " + hari
+        );
+
+    } catch (error) {
+
+        alert("Terjadi Kesalahan: " + error.message);
+
+    }
+
+}
+
+tugasRezky();
+
+</script>
+
+</body>
+</html>
